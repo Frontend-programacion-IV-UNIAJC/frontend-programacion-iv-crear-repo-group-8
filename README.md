@@ -29,7 +29,7 @@ Hay cosas que el briefing dejaba por fuera y que igual dejamos en la página por
 Todo lo que habla con la API está en `src/services/api.js`. Ahí la función `adaptarPais()` pasa cada país de la API a la forma que usan nuestras tarjetas, la misma de `src/data/datos-de-prueba.js`.
 
 | Campo en la página | Campo de la API | Cómo se obtiene |
-|---|---|---|
+|---                 |---              |---              |
 | Código (va en la dirección, ej. `/paises/COL`) | `codes.alpha_3` | Directo |
 | Nombre | `names.translations.spa.common` | Directo, ya viene en español. Si no viene, se usa `names.common` |
 | Bandera | `flag.url_svg` | Directo. Si no viene, se muestra una imagen de "Bandera no disponible" |
