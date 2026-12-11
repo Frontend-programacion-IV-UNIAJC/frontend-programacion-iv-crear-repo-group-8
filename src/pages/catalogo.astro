@@ -15,6 +15,9 @@ const regiones = [...new Set(paises.map((p) => p.region))].sort((a, b) => a.loca
 const idiomas = [...new Set(paises.flatMap((p) => p.idiomas))].sort((a, b) => a.localeCompare(b, "es"));
 const monedas = [...new Set(paises.flatMap((p) => p.monedas))].sort((a, b) => a.localeCompare(b, "es"));
  
+// Tarjetas por pagina. Debe ser el mismo numero que POR_PAGINA en el <script>.
+const POR_PAGINA = 12;
+const totalPaginas = Math.ceil(paises.length / POR_PAGINA);
 ---
  
 <Layout
@@ -26,73 +29,163 @@ const monedas = [...new Set(paises.flatMap((p) => p.monedas))].sort((a, b) => a.
     <p class="rotulo">Catálogo</p>
     <h1>Elige tus destinos</h1>
     <p class="entrada">
-      Filtra por región o elige dos países para verlos lado a lado: capital,
-      población, idiomas, moneda y husos horarios en una sola pantalla.
+      Busca por nombre, filtra por región, idioma o moneda, o elige dos países
+      para verlos lado a lado.
     </p>
  
     <div class="catalogo">
       <div class="catalogo__lateral">
         <Comparador paises={paises} />
-       <Filtros regiones={regiones} idiomas={idiomas} monedas={monedas} />
+        <Filtros regiones={regiones} idiomas={idiomas} monedas={monedas} />
       </div>
  
       <div class="catalogo__resultados">
-        <BarraDeBusqueda placeholder="Buscar país por nombre" />
+        <BarraDeBusqueda placeholder="Buscar país, capital o idioma" />
         <p class="catalogo__conteo" role="status">
-          <strong>{paises.length}</strong> países encontrados
+          <strong id="conteo">{paises.length}</strong> países encontrados
         </p>
-        <CardGrid paises={paises} />
-        <Paginacion actual={1} total={3} />
+ 
+        <h2 class="solo-lectores">Países</h2>
+        <CardGrid paises={paises} mostrar={POR_PAGINA} />
+ 
+        <!-- Estado "sin resultados": escondido hasta que una busqueda no encuentre nada -->
+        <div id="sin-resultados" hidden>
+          <Estado
+            tipo="vacio"
+            titulo="No encontramos países con esos filtros"
+            mensaje="Revisa la ortografía, escribe solo una parte del nombre o quita algún filtro."
+          >
+            <Boton id="limpiar">Ver todos los países</Boton>
+          </Estado>
+        </div>
+ 
+        <Paginacion total={totalPaginas} />
       </div>
     </div>
   </div>
 </Layout>
+ 
 <script>
-  //todo lo que esta en script corre en el navegdor cuando el visitante usa la pagina
-  // 1. Buscar en la pagina los elementos que vamos a usar
-const campo = document.querySelector("#buscar");
-const items = [...document.querySelectorAll(".rejilla > li")];
-
-// 2. El estado: lo que eligio el visitante. Todo lo que se ve sale de aqui.
-const estado = {
-  texto: "",
-  categoria: "Todas",
-  dificultad: "Todas",
-  pagina: 1,
-};
-
-// 3. Minusculas y sin tildes, igual que data-buscar en CardGrid
-function normalizar(texto: string) {
-  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
-// 4. ¿Esta receta cumple con TODO lo que eligio el visitante?
-function cumple(item: any) {
-  const { buscar, categoria, dificultad } = item.dataset;
-  const porTexto = buscar.includes(estado.texto);
-  const porCategoria = estado.categoria === "Todas" || categoria === estado.categoria;
-  const porDificultad = estado.dificultad === "Todas" || dificultad === estado.dificultad;
-  return porTexto && porCategoria && porDificultad;
-}
-
-// 5. Dibujar: decide que se ve a partir del estado (primera version: sin paginas)
-function mostrar() {
-  items.forEach((item) => {
-    (item as HTMLElement).hidden = !cumple(item);
+  // Todo lo que esta en <script> corre en el NAVEGADOR, cuando el visitante usa la pagina.
+ 
+  // 1. Elementos de la pagina que vamos a usar
+  const campo = document.querySelector<HTMLInputElement>("#buscar")!;
+  const items = [...document.querySelectorAll<HTMLLIElement>(".rejilla > li")];
+  const botonesRegion = [...document.querySelectorAll<HTMLButtonElement>(".filtro[data-grupo]")];
+  const selectIdioma = document.querySelector<HTMLSelectElement>("#filtro-idioma")!;
+  const selectMoneda = document.querySelector<HTMLSelectElement>("#filtro-moneda")!;
+  const conteo = document.querySelector<HTMLElement>("#conteo")!;
+  const sinResultados = document.querySelector<HTMLElement>("#sin-resultados")!;
+  const paginacion = document.querySelector<HTMLElement>(".paginacion")!;
+  const anterior = document.querySelector<HTMLButtonElement>("#pagina-anterior")!;
+  const siguiente = document.querySelector<HTMLButtonElement>("#pagina-siguiente")!;
+  const paginaActual = document.querySelector<HTMLElement>("#pagina-actual")!;
+  const paginaTotal = document.querySelector<HTMLElement>("#pagina-total")!;
+ 
+  const POR_PAGINA = 12; // el mismo numero que en el frontmatter
+ 
+  // 2. El estado: lo que eligio el visitante. Todo lo que se ve sale de aqui.
+  const estado = {
+    texto: "",
+    region: "Todas",
+    idioma: "",
+    moneda: "",
+    pagina: 1,
+  };
+ 
+  // 3. Minusculas y sin tildes, igual que data-buscar en CardGrid
+  function normalizar(texto: string) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+ 
+  // 4. ¿Este pais cumple con TODO lo que eligio el visitante?
+  function cumple(item: HTMLLIElement) {
+    const { buscar = "", region = "", idiomas = "", monedas = "" } = item.dataset;
+    const porTexto = buscar.includes(estado.texto);
+    const porRegion = estado.region === "Todas" || region === estado.region;
+    const porIdioma = estado.idioma === "" || idiomas.split("|").includes(estado.idioma);
+    const porMoneda = estado.moneda === "" || monedas.split("|").includes(estado.moneda);
+    return porTexto && porRegion && porIdioma && porMoneda;
+  }
+ 
+  // 5. Dibujar: decide que se ve a partir del estado
+  function mostrar() {
+    const encontrados = items.filter(cumple);
+    const total = Math.max(1, Math.ceil(encontrados.length / POR_PAGINA));
+    if (estado.pagina > total) estado.pagina = total;
+ 
+    const desde = (estado.pagina - 1) * POR_PAGINA;
+    const visibles = encontrados.slice(desde, desde + POR_PAGINA);
+    items.forEach((item) => {
+      item.hidden = !visibles.includes(item);
+    });
+ 
+    conteo.textContent = String(encontrados.length);
+    sinResultados.hidden = encontrados.length > 0;
+ 
+    paginacion.hidden = total <= 1;
+    paginaActual.textContent = String(estado.pagina);
+    paginaTotal.textContent = String(total);
+    anterior.disabled = estado.pagina === 1;
+    siguiente.disabled = estado.pagina === total;
+  }
+ 
+  // 6. Escuchar al visitante: cada evento cambia el estado y vuelve a dibujar
+  campo.addEventListener("input", () => {
+    estado.texto = normalizar(campo.value);
+    estado.pagina = 1; // un filtro nuevo siempre empieza en la pagina 1
+    mostrar();
   });
-}
-
-// 6. Escuchar al visitante: cada evento cambia el estado y vuelve a dibujar
-campo?.addEventListener("input", () => {
-  estado.texto = normalizar((campo as HTMLInputElement).value);
-  estado.pagina = 1; // un filtro nuevo siempre empieza en la pagina 1
+ 
+  botonesRegion.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      estado.region = boton.dataset.valor ?? "Todas";
+      estado.pagina = 1;
+      // solo uno presionado a la vez
+      botonesRegion.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+      mostrar();
+    });
+  });
+ 
+  selectIdioma.addEventListener("change", () => {
+    estado.idioma = selectIdioma.value;
+    estado.pagina = 1;
+    mostrar();
+  });
+ 
+  selectMoneda.addEventListener("change", () => {
+    estado.moneda = selectMoneda.value;
+    estado.pagina = 1;
+    mostrar();
+  });
+ 
+  function cambiarPagina(nueva: number) {
+    estado.pagina = nueva;
+    mostrar();
+    // vuelve arriba de los resultados para ver la pagina nueva desde el principio
+    conteo.scrollIntoView({ block: "center" });
+  }
+ 
+  anterior.addEventListener("click", () => cambiarPagina(estado.pagina - 1));
+  siguiente.addEventListener("click", () => cambiarPagina(estado.pagina + 1));
+ 
+  // 7. "Ver todos los paises": borra la busqueda y los filtros
+  document.querySelector<HTMLButtonElement>("#limpiar")!.addEventListener("click", () => {
+    estado.texto = "";
+    estado.region = "Todas";
+    estado.idioma = "";
+    estado.moneda = "";
+    estado.pagina = 1;
+    campo.value = "";
+    selectIdioma.value = "";
+    selectMoneda.value = "";
+    botonesRegion.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.valor === "Todas")));
+    mostrar();
+    campo.focus();
+  });
+ 
   mostrar();
-});
-
-mostrar();
-
 </script>
-
  
 <style>
   .entrada {

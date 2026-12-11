@@ -1,22 +1,41 @@
 ---
 // CardGrid.astro
-// Rejilla de tarjetas de paises
+// Rejilla de tarjetas de paises.
+// Cada <li> lleva en atributos data-* lo que el navegador necesita para
+// buscar, filtrar y guardar: el build "le deja escritos" los datos.
 import Card from "./Card.astro";
+import type { Pais } from "../../services/api.js";
  
-const { paises = [] } = Astro.props;
-//texto en minuscula y sin tildes
-const normalizar= (texto: string) =>
-    texto.normalize("NFD").replace(/[u0300-\u036f]/g, "").toLowerCase();
+interface Props {
+    paises?: Pais[];
+    // cuantas tarjetas se ven al cargar (el resto queda con hidden)
+    mostrar?: number;
+}
+ 
+const { paises = [], mostrar = paises.length } = Astro.props;
+ 
+// Texto en minusculas y sin tildes: "Japón" -> "japon"
+const normalizar = (texto: string) =>
+    texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 ---
  
 <ul class="rejilla">
-    {paises.map((pais: any) => (
-        <li>
-            <Card pais={pais} />
+    {paises.map((pais, i) => (
+        <li
+            hidden={i >= mostrar}
+            data-id={pais.id}
+            data-region={pais.region}
+            data-idiomas={pais.idiomas.join("|")}
+            data-monedas={pais.monedas.join("|")}
+            data-buscar={normalizar(
+                [pais.nombre, pais.capital, pais.region, pais.subregion, ...pais.idiomas].join(" ")
+            )}
+        >
+            <Card pais={pais} prioridad={i < Math.min(3, mostrar)} />
         </li>
     ))}
 </ul>
-
+ 
 <style>
     .rejilla{
         display: grid;
@@ -25,7 +44,7 @@ const normalizar= (texto: string) =>
         list-style: none;
         margin: 0;
         padding: 0;
-
-
+ 
+ 
     }
 </style>

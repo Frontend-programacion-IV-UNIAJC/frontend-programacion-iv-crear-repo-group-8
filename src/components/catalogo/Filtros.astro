@@ -2,7 +2,7 @@
 // Filtros.astro
 // Una fila desplazable en el celular; una barra lateral en el escritorio.
 // Region: botones (son pocas). Idioma y moneda: listas desplegables.
-// Hoy solo se ven. Empiezan a filtrar cuando agreguemos JavaScript.
+// El JavaScript que filtra esta en catalogo.astro: lee data-grupo y data-valor.
 interface Props {
     regiones?: string[];
     idiomas?: string[];
@@ -16,9 +16,9 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     <div class="filtros__grupo">
         <p class="filtros__titulo">Región</p>
         <ul class="filtros__lista">
-            <li><button class="filtro" type="button" aria-pressed="true">Todas</button></li>
+            <li><button class="filtro" type="button" data-grupo="region" data-valor="Todas" aria-pressed="true">Todas</button></li>
             {regiones.map((r) => (
-                <li><button class="filtro" type="button" aria-pressed="false">{r}</button></li>
+                <li><button class="filtro" type="button" data-grupo="region" data-valor={r} aria-pressed="false">{r}</button></li>
             ))}
         </ul>
     </div>
@@ -39,7 +39,7 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
         </select>
     </div>
 </aside>
-
+ 
 <style>
   .filtros {
     display: flex;
@@ -47,7 +47,7 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     gap: var(--esp-3);
     min-width: 0; /* sin esto, la fila larga empuja la pagina hacia el lado */
   }
-
+ 
   .filtros__titulo {
     display: block;
     margin: 0 0 var(--esp-2);
@@ -57,7 +57,7 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     font-weight: 700;
     color: var(--color-texto-tenue);
   }
-
+ 
   /* Celular: una fila que se desplaza de lado */
   .filtros__lista {
     display: flex;
@@ -67,7 +67,7 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     padding: 0 0 var(--esp-1);
     overflow-x: auto;
   }
-
+ 
   .filtro {
     min-height: 40px;
     padding: 0 var(--esp-3);
@@ -81,18 +81,18 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     border-radius: var(--radio-pildora);
     cursor: pointer;
   }
-
+ 
   .filtro:hover {
-    border-color: var(--color-marca);
-    color: var(--color-marca);
+    border-color: var(--color-marca-oscuro);
+    color: var(--color-marca-oscuro);
   }
-
+ 
   .filtro[aria-pressed="true"] {
-    background: var(--color-marca);
-    border-color: var(--color-marca);
+    background: var(--color-marca-oscuro);
+    border-color: var(--color-marca-oscuro);
     color: #ffffff;
   }
-
+ 
   .filtros__select {
     width: 100%;
     max-width: 100%;
@@ -106,12 +106,12 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
     border-radius: var(--radio-s);
     cursor: pointer;
   }
-
+ 
   .filtros__select:hover,
   .filtros__select:focus-visible {
     border-color: var(--color-marca);
   }
-
+ 
   /* Escritorio: tarjeta lateral y botones uno debajo del otro */
   @media (min-width: 900px) {
     .filtros {
@@ -121,7 +121,7 @@ const { regiones = [], idiomas = [], monedas = [] } = Astro.props;
       border: 1px solid var(--color-borde);
       border-radius: var(--radio-m);
     }
-
+ 
     .filtros__lista {
       flex-direction: column;
       align-items: flex-start;
