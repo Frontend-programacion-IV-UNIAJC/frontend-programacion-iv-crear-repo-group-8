@@ -1,61 +1,82 @@
 # Destino Abierto
-# Grupo 541A
-Estudiantes: Steven Gomez - Juan Pablo Godoy
 
-Destino Abierto es una página para comparar dos países al mismo tiempo. La idea salió del briefing: cuando uno está escogiendo a dónde irse de intercambio o de viaje, termina con varias pestañas abiertas y copiando datos a mano en una hoja, y ahí es fácil equivocarse.
+**Sitio publicado: [https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/](https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/)**
 
-En la página se escogen dos países y se ven uno al lado del otro con los mismos datos y en el mismo orden: capital, región, población, idiomas, moneda, husos horarios, diferencia de hora con Colombia y algunos lugares para visitar. Las filas donde los dos países son distintos quedan marcadas. Cada país tiene también su propia página con todos sus datos.
+Destino Abierto compara dos países lado a lado. Cuando uno escoge a dónde irse de intercambio o de viaje termina con varias pestañas abiertas y copiando datos a mano en una hoja, y ahí es fácil equivocarse. Aquí se escogen dos países y se ven con los mismos datos y en el mismo orden; las filas donde son distintos quedan marcadas.
 
-Los datos de los países salen de la API de REST Countries (versión 5).
+![Portada de Destino Abierto](docs/evidencias/capturas/inicio-escritorio.png)
 
-## Sitio publicado
-- Inicio: https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/
-- Catálogo: https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/catalogo
-- Detalle de un país: https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/paises/COL
-- Comparación: https://frontend-programacion-iv-uniajc.github.io/frontend-programacion-iv-crear-repo-group-8/detalle?a=COL&b=JPN
+## Integrantes
 
-## Prototipo
-https://www.figma.com/proto/TG2qGwY6posgIflN2yD2dM/Wireframe-Destino-Abierto?node-id=60-991&p=f&t=sitOc1v3kQJrLL1B-1&scaling=min-zoom&content-scaling=fixed&page-id=35%3A586&starting-point-node-id=60%3A991&show-proto-sidebar=1
+| Nombre | Usuario de GitHub | Qué hizo |
+|---|---|---|
+| Steven Gomez | Sgomez633 | Estructura del proyecto, catálogo interactivo (búsqueda, filtros, paginación), favoritos en las tarjetas |
+| Juan Pablo Godoy | Godoy1008 | Formulario de contacto, página 404, página de Favoritos, botón Guardar del detalle, documentación, README y publicación |
 
-## Alcance
-Seguimos lo que quedó en el acta del briefing. En esta primera versión se puede buscar un país, escoger dos y compararlos.
+Grupo 541A · Programación IV — Frontend · UNIAJC · 2026
 
-Hay cosas que el briefing dejaba por fuera y que igual dejamos en la página porque nos pueden servir en las próximas clases:
-- Favoritos: la página está, pero todavía no guarda nada.
-- Filtros por idioma y moneda: se ven en el catálogo, pero por ahora no filtran.
-- Paginación del catálogo: los botones se ven, pero todavía no cambian de página.
+## Pantallas
 
-## De dónde sale cada dato
-Todo lo que habla con la API está en `src/services/api.js`. Ahí la función `adaptarPais()` pasa cada país de la API a la forma que usan nuestras tarjetas, la misma de `src/data/datos-de-prueba.js`.
+| Ruta | Qué hace |
+|---|---|
+| `/` | Inicio: qué es el sitio, tres destinos para empezar y cómo funciona |
+| `/catalogo` | Todos los países con búsqueda, filtros por región, idioma y moneda, conteo y paginación |
+| `/catalogo/COL` | Detalle de un país (una página por país con `getStaticPaths`) y botón Guardar |
+| `/detalle?a=COL&b=JPN` | Comparación lado a lado de dos países |
+| `/favoritos` | Los países guardados en este navegador |
+| `/contacto` | Formulario validado con JavaScript |
+| `/acerca-de` | El problema, las decisiones y los créditos de la API |
+| `/estados` | Referencia de los cuatro estados: cargando, con datos, vacío y error |
+| cualquier otra | Página 404 propia con un enlace al catálogo |
+
+## La API
+
+Los datos salen de [REST Countries](https://restcountries.com) (versión 5). Se piden en `src/services/api.js` **al construir el sitio**, no en el navegador, así la clave nunca llega al visitante. La función `adaptarPais()` convierte cada país de la API a la forma del proyecto.
 
 | Campo en la página | Campo de la API | Cómo se obtiene |
-|---                 |---              |---              |
-| Código (va en la dirección, ej. `/paises/COL`) | `codes.alpha_3` | Directo |
-| Nombre | `names.translations.spa.common` | Directo, ya viene en español. Si no viene, se usa `names.common` |
-| Bandera | `flag.url_svg` | Directo. Si no viene, se muestra una imagen de "Bandera no disponible" |
-| Capital | `capitals[].name` | Directo. Si tiene varias se separan con coma. Si no tiene, la tarjeta dice "Sin capital" y el detalle y la comparación dicen "Dato no disponible" |
-| Región | `region` | Traducido: Americas → América, Europe → Europa… |
-| Subregión | `subregion` | Directo (viene en inglés) |
-| Población | `population` | Directo, con puntos de miles y "aprox." porque la API da una estimación |
-| Idiomas | `languages[].bcp47` | Traducido con `Intl.DisplayNames`: "es" → "español" |
-| Moneda | `currencies[]` (`code`, `name`, `symbol`) | Traducido: "peso colombiano (COP, $)" |
+|---|---|---|
+| Código (va en la dirección) | `codes.alpha_3` | Directo |
+| Nombre | `names.translations.spa.common` | Directo; si no viene, `names.common` |
+| Bandera | `flag.url_svg` | Directo; si no viene, imagen "Bandera no disponible" |
+| Capital | `capitals[].name` | Directo; si no tiene, "Dato no disponible" |
+| Región | `region` | Traducida: Americas → América… |
+| Población | `population` | Con puntos de miles y "aprox." |
+| Idiomas | `languages[].bcp47` | Traducidos con `Intl.DisplayNames` |
+| Moneda | `currencies[]` | "peso colombiano (COP, $)" |
 | Husos horarios | `timezones` | Directo |
-| Diferencia con Colombia | No viene en la API | Estimado. Está en `src/data/Paises_lugares_y_diferencia_horaria.json`: es el huso del país menos el de Colombia (UTC-5). Si el país tiene varios husos, se usa el de la capital. Dice "aprox." porque no tiene en cuenta el horario de verano |
-| Lugares imperdibles | No viene en la API | Los escribimos nosotros en el mismo archivo JSON. Son sugerencias de lugares muy visitados |
+| Diferencia con Colombia y lugares | No vienen en la API | `src/data/Paises_lugares_y_diferencia_horaria.json`, hecho por nosotros |
 
-Algunos datos llegan en inglés porque la API no los trae en español: las capitales (Paris, Tokyo, New Delhi) y las subregiones (Western Europe, South America). Los nombres de los países, las regiones, los idiomas y las monedas sí quedan en español.
+**Si la API no responde**, falta la clave o la dirección está mal, el build no se rompe: sale `[api] No se pudo leer REST Countries (...). Uso los datos de prueba.` y el sitio se arma con los 6 países de `src/data/datos-de-prueba.js`.
 
-## Si la API falla
-Si la API no responde, la clave no está o la dirección está mal escrita, el build no se rompe: sale un aviso en la terminal y el sitio se arma con los 6 países de prueba de `src/data/datos-de-prueba.js`.
+La clave va en un archivo `.env` (no se sube a GitHub):
 
 ```
-[api] No se pudo leer REST Countries (...). Uso los datos de prueba.
+RESTCOUNTRIES_KEY=su-clave
 ```
 
-La clave de la API va en el archivo `.env`, que no se sube a GitHub.
+## JavaScript en el navegador
 
-## Cómo publicar
-El sitio se construye en el computador y se sube la carpeta `dist/` a la rama `gh-pages`. Siempre desde `main` actualizado:
+- **Catálogo:** búsqueda por nombre, capital o idioma sin importar tildes ni mayúsculas; filtros por región, idioma y moneda que se combinan con la búsqueda; conteo de resultados; estado "sin resultados" con salida; paginación de 12 en 12.
+- **Favoritos:** el corazón de cada tarjeta y el botón Guardar del detalle guardan el código del país en `localStorage` (`src/scripts/favoritos.js`). La página Favoritos muestra lo guardado y avisa si está vacía.
+- **Comparación:** lee `?a=` y `?b=` de la dirección y cambia los dos países sin volver a llamar a la API.
+- **Contacto:** valida cada campo, escribe el error debajo, marca `aria-invalid` y lleva el foco al primer campo con error.
+
+Patrón usado: un **estado** y una función `mostrar()` que dibuja a partir de ese estado. Las tarjetas ya vienen en el HTML; JavaScript solo decide cuáles se ven.
+
+## Cómo correrlo
+
+```
+git clone https://github.com/Frontend-programacion-IV-UNIAJC/frontend-programacion-iv-crear-repo-group-8.git
+cd frontend-programacion-iv-crear-repo-group-8
+npm install
+npm run dev
+```
+
+Abrir http://localhost:4321/frontend-programacion-iv-crear-repo-group-8/
+
+## Cómo se publica
+
+El sitio se construye en el computador y la carpeta `dist/` se sube a la rama **gh-pages** con el paquete `gh-pages`. Siempre desde `main` actualizado:
 
 ```
 git switch main
@@ -64,22 +85,73 @@ npm install
 npm run deploy
 ```
 
-$env:CACHE_DIR = "$env:TEMP\ghp"; npm run deploy
+- `astro.config.mjs` tiene `site` y `base: "/frontend-programacion-iv-crear-repo-group-8/"` (el nombre del repositorio). Por eso todos los enlaces usan `${base}`.
+- `public/.nojekyll` evita que GitHub Pages ignore la carpeta `_astro` (sin él, el sitio sale sin estilos). `--dotfiles` hace que ese archivo se suba.
+- En GitHub, Settings → Pages: Deploy from a branch, rama `gh-pages`, carpeta `/ (root)`.
+- Si sale "Filename too long": `$env:CACHE_DIR = "$env:TEMP\ghp"; npm run deploy`
+
+## Estructura
+
+```
+├── docs/                  briefing, acta, wireframe, mockup, prototipo, guía de interfaz y evidencias
+├── public/                .nojekyll, favicon e imágenes
+└── src/
+    ├── components/
+    │   ├── catalogo/      Card, CardGrid, BarraDeBusqueda, Filtros, Paginacion, Comparador
+    │   ├── layout/        Header, Footer
+    │   └── ui/            Boton, Etiqueta, Estado, Esqueleto
+    ├── data/              datos de prueba y JSON de diferencia horaria y lugares
+    ├── layouts/           Layout.astro
+    ├── lib/               reglas de la comparación y datos extra
+    ├── pages/             index, catalogo, catalogo/[id], detalle, favoritos, contacto, acerca-de, estados, 404
+    ├── scripts/           favoritos.js
+    ├── services/          api.js
+    └── styles/            variables.css y global.css
 ```
 
-En GitHub, Settings → Pages tiene como fuente la rama `gh-pages` y la carpeta `/ (root)`.
+## Accesibilidad
 
-## Evidencia del taller (Datos reales desde la API)
-- Pull request fusionado en `main`: (pendiente)
-- Captura de Settings → Pages con la rama `gh-pages`: (pendiente)
-- Capturas del catálogo y de un detalle a 320 px y en escritorio, al lado del mockup: (pendiente)
-- Captura del build con la dirección de la API mal escrita: (pendiente)
-Se encuentra en docs/img/
-## Pregunta de la clase
-¿En qué ancho pasa la portada de una a dos columnas, y qué línea del CSS lo decide?
+- `lang="es"`, un solo `h1` por página y títulos en orden (con `h2` solo para lectores donde no se ve).
+- Enlace "Saltar al contenido" y foco visible en todo.
+- Todo funciona con teclado: buscador, filtros, corazones, páginas y formulario.
+- Imágenes con `alt`; las decorativas con `aria-hidden`.
+- Formulario: cada campo con `label`; errores con `aria-describedby` y `aria-invalid`; el mensaje de éxito con `role="status"`.
+- Botones de guardar y filtros con `aria-pressed`; conteo con `role="status"`.
+- Contraste revisado con Lighthouse (se oscurecieron el naranja de los botones y el gris de los rótulos).
 
-A partir de los 900 px pasa de una sola columna a dos. La línea que lo decide es la 112 de `src/pages/index.astro`, que está dentro del `@media (min-width: 900px)` de la línea 110:
+## Rendimiento
 
-```css
-grid-template-columns: 1.05fr 0.95fr;
-```
+Lighthouse en modo móvil sobre la página publicada. Los informes están en `docs/evidencias/lighthouse/`.
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|
+| Inicio | 00 | 00 | 00 | 00 |
+| Catálogo | 00 | 00 | 00 | 00 |
+| Detalle | 00 | 00 | 00 | 00 |
+| Comparación | 00 | 00 | 00 | 00 |
+| Favoritos | 00 | 00 | 00 | 00 |
+| Contacto | 00 | 00 | 00 | 00 |
+| Acerca de | 00 | 00 | 00 | 00 |
+| 404 | 00 | 00 | 00 | 00 |
+
+Qué se hizo: sitio estático (sin servidor), imágenes con `width` y `height`, las tres primeras tarjetas cargan de inmediato y las demás con `loading="lazy"`, el estado vacío de Favoritos visible desde el principio para que la página no salte.
+
+## Decisiones de diseño
+
+- Comparar dos países en una sola pantalla, sin saltar entre páginas: es el problema del briefing.
+- Los mismos datos en el mismo orden en el detalle y en la comparación.
+- Las filas distintas se marcan con ≠ y la palabra "Distinto", no solo con color.
+- Un dato que no existe dice "Dato no disponible"; lo estimado (población, diferencia horaria) dice "aprox.".
+- Paginación con "Página X de Y" en vez de 17 botones, para que quepa en 320 px.
+- Filtro de región con botones (son pocas) e idioma y moneda con listas (son más de 100).
+
+## Documentación
+
+Ver [docs/](docs/README.md): briefing, acta de cierre, wireframes, mockups, [prototipo](docs/05-prototipo/README.md), guía de interfaz y evidencias.
+
+## Créditos
+
+- Datos de los países: [REST Countries](https://restcountries.com), versión 5.
+- Banderas: servidas por REST Countries.
+- Diferencia horaria con Colombia y lugares imperdibles: preparados por el equipo.
+- Hecho con [Astro](https://astro.build) y CSS propio.
