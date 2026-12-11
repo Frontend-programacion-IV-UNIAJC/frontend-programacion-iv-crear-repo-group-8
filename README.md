@@ -125,14 +125,16 @@ Lighthouse en modo móvil sobre la página publicada. Los informes están en `do
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Inicio | 00 | 00 | 00 | 00 |
-| Catálogo | 00 | 00 | 00 | 00 |
-| Detalle | 00 | 00 | 00 | 00 |
-| Comparación | 00 | 00 | 00 | 00 |
-| Favoritos | 00 | 00 | 00 | 00 |
-| Contacto | 00 | 00 | 00 | 00 |
-| Acerca de | 00 | 00 | 00 | 00 |
-| 404 | 00 | 00 | 00 | 00 |
+| Inicio | 57 | 100 | 100 | 100 |
+| Catálogo | 100 | 100 | 100 | 100 |
+| Detalle (Colombia) | 99 | 100 | 100 | 100 |
+| Comparación | 100 | 100 | 100 | 100 |
+| Favoritos | 100 | 100 | 100 | 100 |
+| Contacto | 100 | 100 | 100 | 100 |
+| Acerca de | 100 | 100 | 100 | 100 |
+| 404 | — | — | — | — |
+
+La 404 no tiene nota: Lighthouse no analiza páginas que responden con código 404.
 
 Qué se hizo: sitio estático (sin servidor), imágenes con `width` y `height`, las tres primeras tarjetas cargan de inmediato y las demás con `loading="lazy"`, el estado vacío de Favoritos visible desde el principio para que la página no salte.
 

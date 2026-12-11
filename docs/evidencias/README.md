@@ -20,15 +20,15 @@ Capturas tomadas de la página publicada: https://frontend-programacion-iv-uniaj
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | Informe |
 |---|---|---|---|---|---|
-| Inicio | 00 | 00 | 00 | 00 | [ver](lighthouse/inicio.html) |
-| Catálogo | 00 | 00 | 00 | 00 | [ver](lighthouse/catalogo.html) |
-| Detalle | 00 | 00 | 00 | 00 | [ver](lighthouse/detalle.html) |
-| Comparación | 00 | 00 | 00 | 00 | [ver](lighthouse/comparacion.html) |
-| Favoritos | 00 | 00 | 00 | 00 | [ver](lighthouse/favoritos.html) |
-| Contacto | 00 | 00 | 00 | 00 | [ver](lighthouse/contacto.html) |
-| Acerca de | 00 | 00 | 00 | 00 | [ver](lighthouse/acerca-de.html) |
-| 404 | 00 | 00 | 00 | 00 | [ver](lighthouse/404.html) |
+| Inicio | 57 | 100 | 100 | 100 | [ver](lighthouse/inicio.html) |
+| Catálogo | 100 | 100 | 100 | 100 | [ver](lighthouse/catalogo.html) |
+| Detalle (Colombia) | 99 | 100 | 100 | 100 | [ver](lighthouse/detalle.html) |
+| Comparación | 100 | 100 | 100 | 100 | [ver](lighthouse/comparacion.html) |
+| Favoritos | 100 | 100 | 100 | 100 | [ver](lighthouse/favoritos.html) |
+| Contacto | 100 | 100 | 100 | 100 | [ver](lighthouse/contacto.html) |
+| Acerca de | 100 | 100 | 100 | 100 | [ver](lighthouse/acerca-de.html) |
+| 404 | — | — | — | — | No aplica: Lighthouse no analiza páginas que responden con código 404 |
 
 ## Otras evidencias
-- Pull requests unidos en main: pr1.png y pr2.png (taller de la API).
+- Pull requests unidos en main: [pr1.png](../img/pr1.png) y [pr2.png](../img/pr2.png) (taller de la API).
 - Build con la dirección de la API mal escrita (usa los datos de prueba): capturas/api-falla.png
