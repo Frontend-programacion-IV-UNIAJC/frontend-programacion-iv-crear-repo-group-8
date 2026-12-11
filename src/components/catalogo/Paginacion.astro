@@ -1,48 +1,45 @@
 ---
 // Paginacion.astro
-// Hoy solo se ve. Cambia de pagina cuando agreguemos JavaScript.
-const { actual = 1, total = 3 } = Astro.props;
-const paginas = Array.from({ length: total }, (_, i) => i + 1);
+// "Anterior", "Pagina X de Y" y "Siguiente".
+// Con mas de 190 paises serian 17 botones numerados: no caben en 320 px,
+// por eso se muestra el texto en vez de un boton por pagina.
+// El JavaScript que cambia de pagina esta en catalogo.astro.
+interface Props {
+  total?: number;
+}
+ 
+const { total = 1 } = Astro.props;
 ---
-
-<nav class="paginacion" aria-label="Páginas del catálogo">
-  <button class="paginacion__boton" type="button" disabled={actual === 1}>Anterior</button>
-  <ol class="paginacion__lista">
-    {paginas.map((n) => (
-      <li>
-        <button
-          class="paginacion__boton paginacion__numero"
-          type="button"
-          aria-current={n === actual ? "page" : undefined}
-          aria-label={`Página ${n}`}
-        >
-          {n}
-        </button>
-      </li>
-    ))}
-  </ol>
-  <button class="paginacion__boton" type="button" disabled={actual === total}>Siguiente</button>
+ 
+<nav class="paginacion" aria-label="Páginas del catálogo" hidden={total <= 1}>
+  <button class="paginacion__boton" id="pagina-anterior" type="button" disabled>
+    <span aria-hidden="true">‹</span> Anterior
+  </button>
+  <p class="paginacion__estado" aria-live="polite">
+    Página <span id="pagina-actual">1</span> de <span id="pagina-total">{total}</span>
+  </p>
+  <button class="paginacion__boton" id="pagina-siguiente" type="button" disabled={total <= 1}>
+    Siguiente <span aria-hidden="true">›</span>
+  </button>
 </nav>
-
-
+ 
 <style>
   .paginacion {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: var(--esp-2);
+    gap: var(--esp-3);
     margin-top: var(--esp-6);
   }
-
-  .paginacion__lista {
-    display: flex;
-    gap: var(--esp-1);
-    list-style: none;
+ 
+  .paginacion__estado {
     margin: 0;
-    padding: 0;
+    font-size: var(--texto-s);
+    font-weight: 600;
+    color: var(--color-texto-suave);
   }
-
+ 
   .paginacion__boton {
     min-width: 44px;
     min-height: 44px;
@@ -51,31 +48,19 @@ const paginas = Array.from({ length: total }, (_, i) => i + 1);
     font-weight: 600;
     color: var(--color-texto);
     background: var(--color-fondo);
-    border: 1px solid var(--color-borde);
+    border: 1px solid var(--color-borde-fuerte);
     border-radius: var(--radio-s);
     cursor: pointer;
   }
-
-  .paginacion__numero {
-    padding: 0;
-  }
-
+ 
   .paginacion__boton:hover:not(:disabled) {
-    border-color: var(--color-marca);
-    color: var(--color-marca);
+    border-color: var(--color-marca-oscuro);
+    color: var(--color-marca-oscuro);
   }
-
-  .paginacion__boton[aria-current="page"] {
-    background: var(--color-marca);
-    border-color: var(--color-marca);
-    color: #ffffff;
-  }
-
+ 
   .paginacion__boton:disabled {
     color: var(--color-texto-tenue);
     background: var(--color-lienzo);
     cursor: not-allowed;
   }
 </style>
-
- 
