@@ -1,6 +1,10 @@
 ---
 // Etiqueta.astro
 // Píldora de metadato de un país: población, idioma, región.
+interface Props {
+    tono?: "neutro" | "marca";
+}
+ 
 const { tono = "neutro" } = Astro.props;
 ---
 

@@ -2,6 +2,10 @@
 // Esqueleto.astro
 // Estado "cargando": bloques con la forma de la tarjeta que va a llegar,
 // no una rueda girando sobre una pantalla en blanco.
+interface Props {
+  cantidad?: number;
+}
+ 
 const { cantidad = 3 } = Astro.props;
 const bloques = Array.from({ length: cantidad });
 ---

@@ -5,7 +5,14 @@
 // detalle?a=FRA&b=JPN (los "name" de los <select> son "a" y "b").
 import Boton from "../ui/Boton.astro";
  
+interface Props {
+  paises: { id: string; nombre: string }[];
+  a?: string;
+  b?: string;
+}
+ 
 const { paises, a = "FRA", b = "JPN" } = Astro.props;
+
 const base = import.meta.env.BASE_URL;
 ---
  
