@@ -125,7 +125,7 @@ Lighthouse en modo móvil sobre la página publicada. Los informes están en `do
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Inicio | 57 | 100 | 100 | 100 |
+| Inicio | 100 | 100 | 100 | 100 |
 | Catálogo | 100 | 100 | 100 | 100 |
 | Detalle (Colombia) | 99 | 100 | 100 | 100 |
 | Comparación | 100 | 100 | 100 | 100 |

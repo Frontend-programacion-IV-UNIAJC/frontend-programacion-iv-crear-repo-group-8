@@ -20,7 +20,7 @@ Capturas tomadas de la página publicada: https://frontend-programacion-iv-uniaj
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | Informe |
 |---|---|---|---|---|---|
-| Inicio | 57 | 100 | 100 | 100 | [ver](lighthouse/inicio.html) |
+| Inicio | 100 | 100 | 100 | 100 | [ver](lighthouse/inicio.html) |
 | Catálogo | 100 | 100 | 100 | 100 | [ver](lighthouse/catalogo.html) |
 | Detalle (Colombia) | 99 | 100 | 100 | 100 | [ver](lighthouse/detalle.html) |
 | Comparación | 100 | 100 | 100 | 100 | [ver](lighthouse/comparacion.html) |
