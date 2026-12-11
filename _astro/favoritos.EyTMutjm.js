@@ -1,0 +1,1 @@
+var e=`destino-abierto:favoritos`;function t(){try{let t=JSON.parse(localStorage.getItem(e)??`[]`);return Array.isArray(t)?t:[]}catch{return[]}}function n(t){try{localStorage.setItem(e,JSON.stringify(t))}catch{}document.dispatchEvent(new CustomEvent(`favoritos:cambio`))}function r(e){let r=t(),i=r.includes(e);return n(i?r.filter(t=>t!==e):[...r,e]),!i}export{t as n,r as t};

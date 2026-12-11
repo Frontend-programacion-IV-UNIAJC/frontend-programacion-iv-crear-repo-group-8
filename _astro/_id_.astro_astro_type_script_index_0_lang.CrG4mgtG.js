@@ -1,0 +1,1 @@
+import{n as e,t}from"./favoritos.EyTMutjm.js";var n=document.querySelector(`.pais__guardar`),r=n.querySelector(`.pais__guardar-texto`),i=n.dataset.id??``;function a(e){n.setAttribute(`aria-pressed`,String(e)),r.textContent=e?`Guardado`:`Guardar`}a(e().includes(i)),n.addEventListener(`click`,()=>a(t(i)));

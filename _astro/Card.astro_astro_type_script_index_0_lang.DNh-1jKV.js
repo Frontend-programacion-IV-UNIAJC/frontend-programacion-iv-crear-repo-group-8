@@ -1,0 +1,1 @@
+import{n as e,t}from"./favoritos.EyTMutjm.js";var n=[...document.querySelectorAll(`.tarjeta__favorito`)];function r(){let t=e();n.forEach(e=>{e.setAttribute(`aria-pressed`,String(t.includes(e.dataset.id??``)))})}n.forEach(e=>{e.addEventListener(`click`,()=>t(e.dataset.id??``))}),document.addEventListener(`favoritos:cambio`,r),r();
