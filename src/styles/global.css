@@ -101,6 +101,13 @@ a:hover {
   }
 }
 
+/* Un elemento con el atributo hidden SIEMPRE se esconde,
+   aunque su clase le ponga display: flex o grid. */
+[hidden] {
+  display: none !important;
+}
+
+
 /* Visible solo para lectores de pantalla */
 .solo-lectores {
   position: absolute;
@@ -120,7 +127,7 @@ a:hover {
   left: var(--esp-3);
   top: -4rem;
   z-index: 50;
-  background: var(--color-marca);
+  background: var(--color-marca-oscuro);
   color: #fff;
   padding: var(--esp-2) var(--esp-4);
   border-radius: var(--radio-s);

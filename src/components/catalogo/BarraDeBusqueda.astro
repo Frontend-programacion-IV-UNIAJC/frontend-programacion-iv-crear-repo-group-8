@@ -1,8 +1,12 @@
 ---
 //BarraDeBusqueda.astro
-//hoy solo se ve. empieza a buscar cuando agreguemos javascript
+// El JavaScript que busca esta en catalogo.astro 
 
-const { placeholder = "Buscar país por nombre "}= Astro.props
+interface Props {
+    placeholder?: string;
+}
+ 
+const { placeholder = "Buscar país por nombre" } = Astro.props;
 ---
 
 <form class="busqueda" role="search" onsubmit="return false">

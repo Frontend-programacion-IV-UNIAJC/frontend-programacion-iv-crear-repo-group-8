@@ -2,8 +2,17 @@
 //"Vacio" y "Error" comparten la misma estructura: icono, titulo,
 //Explicacion y una salida. Solo cambian el icono, el color y los textos.
 //Iconos: Error = circulo con signo de exclamacion; Vacio = lupa sin resultados.
-const { tipo= "vacio", titulo, mensaje }= Astro.props
+interface Props {
+    tipo?: "vacio" | "error";
+    titulo: string;
+    mensaje: string;
+    
+    nivel?: 2 | 3;
+}
+ 
+const { tipo = "vacio", titulo, mensaje, nivel = 3 } = Astro.props;
 const esError = tipo === "error";
+const Titulo = nivel === 2 ? "h2" : "h3";
 
 ---
 
@@ -23,7 +32,7 @@ const esError = tipo === "error";
             </svg>
         )}
     </span>
-    <h3 class="estado__titulo"> {titulo}</h3>
+    <Titulo class="estado__titulo">{titulo}</Titulo>
     <p class="estado__mensaje">{mensaje}</p>
     <div class="estado__accion">
         <slot/>
