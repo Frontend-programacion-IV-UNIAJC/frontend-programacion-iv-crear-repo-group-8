@@ -5,6 +5,8 @@ import Comparador from "../components/catalogo/Comparador.astro";
 import BarraDeBusqueda from "../components/catalogo/BarraDeBusqueda.astro";
 import CardGrid from "../components/catalogo/CardGrid.astro";
 import Paginacion from "../components/catalogo/Paginacion.astro";
+import Estado from "../components/ui/Estado.astro";
+import Boton from "../components/ui/Boton.astro";
 import { obtenerPaises } from "../services/api.js";
  
 const paises = await obtenerPaises();
@@ -45,6 +47,52 @@ const monedas = [...new Set(paises.flatMap((p) => p.monedas))].sort((a, b) => a.
     </div>
   </div>
 </Layout>
+<script>
+  //todo lo que esta en script corre en el navegdor cuando el visitante usa la pagina
+  // 1. Buscar en la pagina los elementos que vamos a usar
+const campo = document.querySelector("#buscar");
+const items = [...document.querySelectorAll(".rejilla > li")];
+
+// 2. El estado: lo que eligio el visitante. Todo lo que se ve sale de aqui.
+const estado = {
+  texto: "",
+  categoria: "Todas",
+  dificultad: "Todas",
+  pagina: 1,
+};
+
+// 3. Minusculas y sin tildes, igual que data-buscar en CardGrid
+function normalizar(texto: string) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+// 4. ¿Esta receta cumple con TODO lo que eligio el visitante?
+function cumple(item: any) {
+  const { buscar, categoria, dificultad } = item.dataset;
+  const porTexto = buscar.includes(estado.texto);
+  const porCategoria = estado.categoria === "Todas" || categoria === estado.categoria;
+  const porDificultad = estado.dificultad === "Todas" || dificultad === estado.dificultad;
+  return porTexto && porCategoria && porDificultad;
+}
+
+// 5. Dibujar: decide que se ve a partir del estado (primera version: sin paginas)
+function mostrar() {
+  items.forEach((item) => {
+    (item as HTMLElement).hidden = !cumple(item);
+  });
+}
+
+// 6. Escuchar al visitante: cada evento cambia el estado y vuelve a dibujar
+campo?.addEventListener("input", () => {
+  estado.texto = normalizar((campo as HTMLInputElement).value);
+  estado.pagina = 1; // un filtro nuevo siempre empieza en la pagina 1
+  mostrar();
+});
+
+mostrar();
+
+</script>
+
  
 <style>
   .entrada {
